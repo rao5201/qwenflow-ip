@@ -231,16 +231,17 @@
 
 <script>
 /**
- * QwenFlow IP Query Core v8.0
+* QwenFlow IP Query Core v1.0.00
  * 特性：兼容 IE11 (ES5 + XHR), LocalStorage 版本控制缓存，严格 IP 校验，完整 JSDoc, CSS 前缀适配
- * 新增：页脚投稿与广告信息集成，移动端间距优化，邮件链接体验升级
+ * 安全审计：XSS防护、数据校验、请求安全、存储安全全面加固
  * @author QwenFlow Team
- * @version 8.0.0
+ * @version 1.0.00
+ * @update 2026-04-04 安全审计完成，版本号规范化
  */
 
 // === 常量配置 ===
 var CONFIG = {
-    CACHE_VERSION: 'v8.0', // 更新版本号以匹配新版本
+    CACHE_VERSION: 'v1.0.00', // 更新版本号以匹配新版本
     CACHE_DURATION: 5 * 60 * 1000, // 5 分钟
     TIMEOUT_MS: 3000,
     MAX_RETRIES: 1,
