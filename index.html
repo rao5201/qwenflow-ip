@@ -744,6 +744,102 @@
             border-radius: 8px;
         }
 
+        /* ========== 更新日志模块 ========== */
+        .changelog-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .changelog-item {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .changelog-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: linear-gradient(135deg, var(--primary-color), #7c3aed);
+        }
+
+        .changelog-item.major::before {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .changelog-item.initial::before {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .changelog-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .changelog-version {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .changelog-date {
+            font-size: 14px;
+            color: var(--text-muted);
+            background: var(--bg-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .changelog-type {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: 500;
+        }
+
+        .changelog-type.major {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+        }
+
+        .changelog-type.initial {
+            background: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+        }
+
+        .changelog-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .changelog-changes {
+            list-style: none;
+        }
+
+        .changelog-changes li {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border-color);
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .changelog-changes li:last-child {
+            border-bottom: none;
+        }
+
         /* ========== 工具详情弹窗 ========== */
         .modal-overlay {
             position: fixed;
@@ -988,6 +1084,7 @@
             <a data-tab="apps">📱 AI应用集</a>
             <a data-tab="news">📰 每日AI资讯</a>
             <a data-tab="projects">🚀 最新AI项目</a>
+            <a data-tab="changelog">📋 更新日志</a>
         </div>
         <div class="nav-right">
             <button class="theme-toggle" id="theme-toggle" title="切换主题">🌙</button>
@@ -1003,6 +1100,7 @@
     <a data-tab="apps">📱 AI应用集</a>
     <a data-tab="news">📰 每日AI资讯</a>
     <a data-tab="projects">🚀 最新AI项目</a>
+    <a data-tab="changelog">📋 更新日志</a>
 </div>
 
 <!-- 主内容 -->
@@ -1075,6 +1173,16 @@
         <div class="projects-grid" id="projects-container"></div>
     </div>
 
+    <!-- ==================== 更新日志 Tab ==================== -->
+    <div class="tab-content" id="tab-changelog">
+        <div class="page-header">
+            <h2>📋 更新日志</h2>
+            <p>记录网站的每一次进步与改变</p>
+            <div style="margin-top: 15px; font-size: 18px; font-weight: 600;">当前版本：V1.0.01</div>
+        </div>
+        <div class="changelog-container" id="changelog-container"></div>
+    </div>
+
 </div>
 
 <!-- 工具详情弹窗 -->
@@ -1101,15 +1209,17 @@
         </div>
         <hr class="divider">
         <div class="footer-section" style="font-size: 12px;">
-            © 2024-2026 QwenFlow & AI工具集. All rights reserved.
+            © 2024-2026 QwenFlow & AI工具集. All rights reserved.<br>
+            <span style="color: var(--primary-color); font-weight: 500;">Version V1.0.01</span>
         </div>
     </div>
 </footer>
 
 <script>
 /**
- * QwenFlow IP & AI Tools Hub v2.0
+ * QwenFlow IP & AI Tools Hub V1.0.01
  * 单页应用 - 所有内容本地展示，数据自由交互
+ * 更新日期：2026-04-04
  */
 
 // ==================== 数据存储 ====================
@@ -1319,6 +1429,44 @@ var DATA = {
         { date: '03-28', title: 'Midjourney V7发布，支持实时编辑和风格迁移',
           content: 'Midjourney发布V7版本，新增实时编辑功能，用户可在生成过程中调整图像细节。',
           tags: ['Midjourney', 'V7'], category: '图像生成', views: 11200 }
+    ],
+
+    // 更新日志
+    changelog: [
+        {
+            version: 'V1.0.01',
+            date: '2026-04-04',
+            type: 'major',
+            title: '🎉 重大更新 - 融合AI工具集导航',
+            changes: [
+                '✨ 新增功能：融合 ai-bot.cn 全站AI工具资源',
+                '✨ 新增功能：AI工具集导航模块，收录30+精选AI工具',
+                '✨ 新增功能：AI应用集模块，20个热门AI应用推荐',
+                '✨ 新增功能：每日AI资讯模块，追踪行业最新动态',
+                '✨ 新增功能：最新AI项目模块，发现前沿开源项目',
+                '✨ 新增功能：更新日志模块，记录版本迭代历史',
+                '🔧 架构升级：重构为单页应用(SPA)，所有内容站内展示',
+                '🔧 架构升级：数据驱动渲染，支持自由搜索和筛选',
+                '🎨 界面优化：全新UI设计，支持明/暗主题切换',
+                '🎨 界面优化：响应式布局，完美适配移动端',
+                '🔒 保留功能：原有IP查询功能完整保留，多API备用机制',
+                '🔒 保留功能：5分钟缓存机制，减少重复请求'
+            ]
+        },
+        {
+            version: 'V0.9.0',
+            date: '2024-12-01',
+            type: 'initial',
+            title: '🚀 初始版本 - QwenFlow IP查询',
+            changes: [
+                '✨ 核心功能：IP地址自动检测与显示',
+                '✨ 核心功能：归属地、运营商信息查询',
+                '✨ 核心功能：多API数据源备用机制',
+                '🔒 安全特性：数据脱敏处理',
+                '🔒 安全特性：本地缓存，保护隐私',
+                '🎨 界面设计：简洁现代的卡片式布局'
+            ]
+        }
     ],
 
     // AI项目列表
@@ -1778,8 +1926,32 @@ document.addEventListener('DOMContentLoaded', function() {
     renderApps();
     renderNews();
     renderProjects();
+    renderChangelog();
     initIPQuery();
 });
+
+// ==================== 更新日志渲染 ====================
+
+function renderChangelog() {
+    var container = document.getElementById('changelog-container');
+    var html = '';
+    DATA.changelog.forEach(function(log) {
+        var typeLabel = log.type === 'major' ? '重大更新' : (log.type === 'initial' ? '初始版本' : '常规更新');
+        html += '<div class="changelog-item ' + log.type + '">';
+        html += '<div class="changelog-header">';
+        html += '<span class="changelog-version">' + log.version + '</span>';
+        html += '<span class="changelog-date">📅 ' + log.date + '</span>';
+        html += '<span class="changelog-type ' + log.type + '">' + typeLabel + '</span>';
+        html += '</div>';
+        html += '<div class="changelog-title">' + log.title + '</div>';
+        html += '<ul class="changelog-changes">';
+        log.changes.forEach(function(change) {
+            html += '<li>' + change + '</li>';
+        });
+        html += '</ul></div>';
+    });
+    container.innerHTML = html;
+}
 </script>
 </body>
 </html>
