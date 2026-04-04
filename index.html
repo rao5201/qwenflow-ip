@@ -1,641 +1,1785 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="io-grey-mode">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>QwenFlow IP - 安全·极速·免费</title>
-    <meta name="description" content="QwenFlow 提供的免费、安全、无广告 IP 地址查询服务，专为中国网民优化，兼容 IE11+。">
-    <script>
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    </script>
-    <script defer src="/_vercel/insights/script.js"></script>
+    <meta name="renderer" content="webkit"/>
+    <meta name="force-rendering" content="webkit"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1">
+    <title>QwenFlow IP & AI工具集导航 - 安全·极速·免费</title>
+    <meta name="description" content="QwenFlow 提供的免费、安全、无广告 IP 地址查询服务 + 1000+ AI工具集合导航大全，专为中国网民优化。">
+    <meta name="keywords" content="AI工具集,AI工具导航,AI工具大全,IP查询,QwenFlow,AI写作,AI图像,AI视频,AI编程,AI应用,AI资讯" />
+    <link rel="shortcut icon" href="https://ai-bot.cn/wp-content/uploads/2023/03/ai-bot-square-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        /* 全局重置 - 兼容 IE11 */
+        /* ========== 全局变量 ========== */
+        :root {
+            --primary-color: #5961f9;
+            --primary-hover: #4751e0;
+            --secondary-color: #ee9ae5;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-muted: #888888;
+            --border-color: #eaeaea;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+        }
+
+        .io-black-mode {
+            --bg-color: #1a1a2e;
+            --card-bg: #16213e;
+            --text-primary: #e4e4e4;
+            --text-secondary: #b0b0b0;
+            --text-muted: #808080;
+            --border-color: #2a2a4a;
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
+        
         body {
             font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
-            background-color: #f4f6f9;
-            color: #333333;
-            display: -webkit-box; display: -webkit-flex; display: -ms-flexbox; display: flex;
-            -webkit-box-pack: center; -webkit-justify-content: center; -ms-flex-pack: center; justify-content: center;
-            -webkit-box-align: center; -webkit-align-items: center; -ms-flex-align: center; align-items: center;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
             min-height: 100vh;
-            padding: 15px;
-            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
         }
 
-        .container {
-            background-color: #ffffff;
-            padding: 30px 20px;
-            border-radius: 12px;
-            -webkit-border-radius: 12px; -moz-border-radius: 12px;
+        a { color: var(--primary-color); text-decoration: none; transition: color 0.3s; }
+        a:hover { color: var(--secondary-color); }
+
+        /* ========== 导航栏 ========== */
+        .navbar {
+            background: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0 20px;
+            transition: background-color 0.3s;
+        }
+
+        .navbar-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .logo img { height: 36px; }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            background: rgba(89, 97, 249, 0.1);
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .theme-toggle:hover { background: rgba(0,0,0,0.1); }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        /* 移动端菜单 */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            top: 60px;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            padding: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            z-index: 999;
+        }
+
+        .mobile-nav.show { display: block; }
+
+        .mobile-nav a {
+            display: block;
+            padding: 12px 15px;
+            color: var(--text-primary);
+            border-radius: 8px;
+            margin-bottom: 5px;
+        }
+
+        .mobile-nav a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* ========== 主内容区 ========== */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: calc(100vh - 200px);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== IP 查询模块 ========== */
+        .ip-container {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 16px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
             text-align: center;
-            max-width: 420px;
-            width: 100%;
-            border: 1px solid #eaeaea;
-            position: relative;
+            max-width: 500px;
+            margin: 40px auto;
+            border: 1px solid var(--border-color);
         }
 
-        h1 { color: #007bff; font-size: 24px; margin-bottom: 8px; font-weight: 700; }
-        .subtitle { color: #666666; font-size: 13px; margin-bottom: 25px; }
+        .ip-container h1 { 
+            color: #007bff; 
+            font-size: 26px; 
+            margin-bottom: 10px; 
+        }
+        
+        .ip-subtitle { 
+            color: var(--text-secondary); 
+            font-size: 14px; 
+            margin-bottom: 30px; 
+        }
+        
         .badge {
-            background-color: #e3f2fd; color: #0d6efd;
-            padding: 2px 8px; border-radius: 4px;
-            -webkit-border-radius: 4px; -moz-border-radius: 4px;
+            background-color: #e3f2fd; 
+            color: #0d6efd;
+            padding: 3px 10px; 
+            border-radius: 12px;
             font-size: 12px;
-            vertical-align: middle; margin-left: 5px; font-weight: normal;
+            margin-left: 8px;
         }
 
-        /* IP 显示区域 */
         .ip-wrapper {
             position: relative;
             display: inline-block;
             cursor: pointer;
-            margin: 20px 0;
+            margin: 25px 0;
         }
+        
         .ip-display {
-            font-size: 32px; font-weight: bold; color: #2c3e50;
-            word-break: break-all;
-            font-family: Consolas, Monaco, "Andale Mono", monospace;
+            font-size: 36px; 
+            font-weight: bold; 
+            color: var(--text-primary);
+            font-family: Consolas, Monaco, monospace;
         }
+        
         .copy-hint {
             position: absolute;
-            top: -25px; left: 50%;
-            -webkit-transform: translateX(-50%); -moz-transform: translateX(-50%); -ms-transform: translateX(-50%); transform: translateX(-50%);
-            background: #333; color: #fff;
-            font-size: 12px; padding: 4px 8px;
-            border-radius: 4px;
-            -webkit-border-radius: 4px; -moz-border-radius: 4px;
+            top: -30px; 
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333; 
+            color: #fff;
+            font-size: 12px; 
+            padding: 5px 12px;
+            border-radius: 6px;
             opacity: 0; 
-            -webkit-transition: opacity 0.3s; -moz-transition: opacity 0.3s; -o-transition: opacity 0.3s; transition: opacity 0.3s;
-            pointer-events: none; white-space: nowrap;
-            z-index: 10;
+            transition: opacity 0.3s;
+            pointer-events: none;
         }
+        
         .copy-hint.visible { opacity: 1; }
-        .cache-badge { font-size: 12px; color: #28a745; margin-left: 8px; font-weight: normal; }
+        .cache-badge { font-size: 12px; color: var(--success-color); margin-left: 10px; }
 
-        /* 信息网格 */
         .info-grid {
-            display: -webkit-box; display: -webkit-flex; display: -ms-flexbox; display: flex;
-            -webkit-flex-wrap: wrap; -ms-flex-wrap: wrap; flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 12px;
-            -webkit-box-pack: center; -webkit-justify-content: center; -ms-flex-pack: center; justify-content: center;
+            margin-top: 25px;
+        }
+        
+        .info-item {
+            background-color: var(--bg-color); 
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left; 
+            border: 1px solid var(--border-color);
+        }
+        
+        .info-label { 
+            color: var(--text-muted); 
+            font-size: 12px; 
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        
+        .info-value { 
+            font-weight: 600; 
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+        
+        .full-width { grid-column: 1 / -1; }
+        .status-safe { color: var(--success-color); }
+
+        .loading { color: var(--text-muted); font-size: 16px; padding: 40px 0; }
+        
+        .error-box {
+            background-color: #fff5f5; 
+            border: 1px solid #feb2b2;
+            color: #c53030; 
+            padding: 20px; 
+            border-radius: 10px;
             margin-top: 20px;
         }
-        .info-item {
-            background-color: #f8f9fa; padding: 12px;
-            border-radius: 8px;
-            -webkit-border-radius: 8px; -moz-border-radius: 8px;
-            font-size: 14px;
-            -webkit-box-flex: 1; -webkit-flex: 1 1 40%; -ms-flex: 1 1 40%; flex: 1 1 40%;
-            min-width: 140px;
-            text-align: left; border: 1px solid #eee;
-        }
-        .info-label { color: #888888; font-size: 12px; display: block; margin-bottom: 4px; text-transform: uppercase; }
-        .info-value { font-weight: 600; color: #333333; word-break: break-word; display: block; }
-        .full-width { -webkit-box-flex: 1; -webkit-flex: 1 1 100%; -ms-flex: 1 1 100%; flex: 1 1 100%; }
-        .status-safe { color: #28a745; }
-
-        /* 状态与按钮 */
-        .loading { color: #888888; font-size: 16px; padding: 30px 0; }
-        .error-box {
-            background-color: #fff5f5; border: 1px solid #feb2b2;
-            color: #c53030; padding: 15px; border-radius: 8px;
-            -webkit-border-radius: 8px; -moz-border-radius: 8px;
-            font-size: 14px; line-height: 1.6; margin-top: 15px;
-        }
-        .error-tip { display: block; margin-top: 8px; font-size: 12px; color: #777; }
         
         .refresh-btn {
-            margin-top: 15px; background-color: #007bff; color: white;
-            border: none; padding: 8px 20px; border-radius: 20px;
-            -webkit-border-radius: 20px; -moz-border-radius: 20px;
-            font-size: 14px; cursor: pointer; outline: none;
+            margin-top: 20px; 
+            background: linear-gradient(135deg, var(--primary-color), #7c3aed);
+            color: white;
+            border: none; 
+            padding: 12px 30px; 
+            border-radius: 25px;
+            font-size: 14px; 
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
-        .refresh-btn:hover { background-color: #0056b3; }
+        
+        .refresh-btn:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(89, 97, 249, 0.4);
+        }
 
-        /* 隐私开关 */
         .privacy-toggle {
-            margin-top: 20px; font-size: 13px; color: #666;
-            cursor: pointer; user-select: none;
-            display: -webkit-inline-box; display: -webkit-inline-flex; display: -ms-inline-flexbox; display: inline-flex;
-            -webkit-box-align: center; -webkit-align-items: center; -ms-flex-align: center; align-items: center;
-            gap: 6px;
-            background: #f0f0f0; padding: 6px 12px; border-radius: 20px;
-            -webkit-border-radius: 20px; -moz-border-radius: 20px;
+            margin-top: 25px; 
+            font-size: 13px; 
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-color); 
+            padding: 8px 16px; 
+            border-radius: 20px;
         }
-        .privacy-toggle input { cursor: pointer; }
 
-        /* 页脚与社区信息 */
-        .footer {
-            margin-top: 30px;
-            border-top: 1px solid #eee;
-            padding-top: 15px;
-            font-size: 12px;
-            color: #aaaaaa;
+        /* ========== 通用页面头部 ========== */
+        .page-header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, var(--primary-color), #7c3aed);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            color: white;
         }
-        .footer-section {
+
+        .page-header h2 {
+            font-size: 32px;
             margin-bottom: 12px;
-            line-height: 1.6;
         }
-        .footer-title {
-            font-weight: 600;
-            color: #666;
-            margin-bottom: 4px;
-            display: block;
+
+        .page-header p {
+            opacity: 0.9;
+            font-size: 15px;
+            max-width: 600px;
+            margin: 0 auto;
         }
-        .contact-link {
-            color: #007bff;
-            text-decoration: none;
-            font-weight: 500;
+
+        /* 搜索框 */
+        .search-box {
+            max-width: 500px;
+            margin: 25px auto 0;
             position: relative;
         }
-        .contact-link:hover {
-            text-decoration: underline;
-        }
-        .link-icon {
-            font-size: 10px;
-            margin-left: 2px;
-            opacity: 0.7;
-        }
-        .divider {
-            height: 1px;
-            background: #f0f0f0;
-            margin: 10px 0;
+
+        .search-box input {
+            width: 100%;
+            padding: 15px 55px 15px 22px;
             border: none;
-        }
-        .highlight {
-            color: #d35400; /* 橙色突出广告位 */
-            font-weight: 600;
-        }
-        .lobster-icon {
-            color: #e74c3c;
-            margin: 0 2px;
+            border-radius: 30px;
+            font-size: 16px;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
         }
 
-        /* 移动端极致适配 */
-        @media (max-width: 360px) {
-            .container { padding: 20px 15px; }
-            h1 { font-size: 20px; }
-            .ip-display { font-size: 24px; }
-            .info-item { -webkit-box-flex: 1; -webkit-flex: 1 1 100%; -ms-flex: 1 1 100%; flex: 1 1 100%; }
-            /* 优化点 1: 增大页脚模块间距 */
-            .footer-section {
-                margin-bottom: 15px;
+        .search-box button {
+            position: absolute;
+            right: 6px;
+            top: 6px;
+            bottom: 6px;
+            width: 46px;
+            border: none;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 23px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* ========== AI工具集模块 ========== */
+        .tools-layout {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 25px;
+        }
+
+        .category-sidebar {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 15px;
+            position: sticky;
+            top: 80px;
+            height: fit-content;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-primary);
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .category-item:hover {
+            background: rgba(89, 97, 249, 0.1);
+            color: var(--primary-color);
+        }
+
+        .category-item.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .category-item i { width: 20px; text-align: center; }
+
+        /* 工具卡片 */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 22px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            border-color: var(--primary-color);
+        }
+
+        .tool-card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .tool-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .tool-info h3 {
+            font-size: 17px;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+        }
+
+        .tool-tag {
+            font-size: 11px;
+            padding: 3px 10px;
+            background: rgba(89, 97, 249, 0.1);
+            color: var(--primary-color);
+            border-radius: 12px;
+        }
+
+        .tool-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .tool-card-footer {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tool-link {
+            font-size: 13px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 500;
+        }
+
+        .category-section { margin-bottom: 35px; }
+
+        .category-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .category-title i { color: var(--primary-color); }
+
+        /* ========== AI应用集模块 ========== */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px 15px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .app-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-color: var(--primary-color);
+        }
+
+        .app-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: white;
+        }
+
+        .app-card h4 {
+            font-size: 15px;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        .app-card p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .app-category-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 3px 10px;
+            background: var(--bg-color);
+            color: var(--text-secondary);
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        /* ========== AI资讯模块 ========== */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .news-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-color: var(--primary-color);
+        }
+
+        .news-date {
+            flex-shrink: 0;
+            width: 70px;
+            text-align: center;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary-color), #7c3aed);
+            border-radius: 12px;
+            color: white;
+        }
+
+        .news-date .day {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .news-date .month {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .news-content {
+            flex: 1;
+        }
+
+        .news-content h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .news-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-meta {
+            display: flex;
+            gap: 15px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .news-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .news-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            background: rgba(89, 97, 249, 0.1);
+            color: var(--primary-color);
+            border-radius: 10px;
+            font-size: 11px;
+            margin-right: 8px;
+        }
+
+        /* ========== 最新AI项目模块 ========== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        .project-banner {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+        }
+
+        .project-body {
+            padding: 22px;
+        }
+
+        .project-body h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .project-body p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-stats {
+            display: flex;
+            gap: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .project-stat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .project-stat i { color: var(--primary-color); }
+
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .project-tag {
+            font-size: 11px;
+            padding: 4px 10px;
+            background: var(--bg-color);
+            color: var(--text-secondary);
+            border-radius: 8px;
+        }
+
+        /* ========== 工具详情弹窗 ========== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.show { display: flex; }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 25px 25px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .modal-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .modal-title h3 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .modal-title p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--bg-color);
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover { background: var(--border-color); }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-body h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .modal-body p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .modal-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .modal-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: var(--bg-color);
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .modal-feature i {
+            color: var(--success-color);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            border: none;
+        }
+
+        .modal-btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #7c3aed);
+            color: white;
+        }
+
+        .modal-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(89, 97, 249, 0.4);
+        }
+
+        .modal-btn-secondary {
+            background: var(--bg-color);
+            color: var(--text-primary);
+        }
+
+        /* ========== 页脚 ========== */
+        .footer {
+            margin-top: 50px;
+            padding: 35px 20px;
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-section {
+            margin-bottom: 18px;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .footer-title {
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .contact-link { color: var(--primary-color); font-weight: 500; }
+
+        .divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 18px 0;
+            border: none;
+        }
+
+        .highlight { color: #d35400; font-weight: 600; }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 992px) {
+            .tools-layout { grid-template-columns: 1fr; }
+            .category-sidebar {
+                position: static;
+                max-height: none;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 12px;
             }
+            .category-item {
+                padding: 8px 14px;
+                font-size: 13px;
+                margin-bottom: 0;
+            }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .navbar-inner { height: 55px; }
+            .tools-grid { grid-template-columns: 1fr; }
+            .apps-grid { grid-template-columns: repeat(2, 1fr); }
+            .page-header { padding: 35px 20px; }
+            .page-header h2 { font-size: 24px; }
+            .news-card { flex-direction: column; }
+            .news-date { width: 100%; }
+            .modal-features { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .ip-container { padding: 25px 20px; }
+            .ip-display { font-size: 28px; }
+            .info-grid { grid-template-columns: 1fr; }
+            .apps-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>🌐 QwenFlow IP <span class="badge">Secure</span></h1>
-    <p class="subtitle">专为中国网民打造 · 零摩擦 · 防 XSS · 兼容 IE11</p>
+<!-- 导航栏 -->
+<nav class="navbar">
+    <div class="navbar-inner">
+        <div class="logo" onclick="switchTab('ip')">
+            <img src="https://ai-bot.cn/wp-content/uploads/2023/03/ai-bot-square-logo.png" alt="Logo">
+            <span>QwenFlow & AI工具集</span>
+        </div>
+        <div class="nav-links" id="nav-links">
+            <a class="active" data-tab="ip">🔍 IP查询</a>
+            <a data-tab="tools">🤖 AI工具集</a>
+            <a data-tab="apps">📱 AI应用集</a>
+            <a data-tab="news">📰 每日AI资讯</a>
+            <a data-tab="projects">🚀 最新AI项目</a>
+        </div>
+        <div class="nav-right">
+            <button class="theme-toggle" id="theme-toggle" title="切换主题">🌙</button>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+        </div>
+    </div>
+</nav>
+
+<!-- 移动端导航 -->
+<div class="mobile-nav" id="mobile-nav">
+    <a class="active" data-tab="ip">🔍 IP查询</a>
+    <a data-tab="tools">🤖 AI工具集</a>
+    <a data-tab="apps">📱 AI应用集</a>
+    <a data-tab="news">📰 每日AI资讯</a>
+    <a data-tab="projects">🚀 最新AI项目</a>
+</div>
+
+<!-- 主内容 -->
+<div class="main-container">
     
-    <div id="ip-result">
-        <div class="loading">🔒 正在安全定位您的网络身份...</div>
+    <!-- ==================== IP查询 Tab ==================== -->
+    <div class="tab-content active" id="tab-ip">
+        <div class="ip-container">
+            <h1>🌐 QwenFlow IP <span class="badge">Secure</span></h1>
+            <p class="ip-subtitle">专为中国网民打造 · 零摩擦 · 防 XSS · 兼容 IE11</p>
+            <div id="ip-result">
+                <div class="loading">🔒 正在安全定位您的网络身份...</div>
+            </div>
+            <label class="privacy-toggle" id="privacy-label" style="display:none;">
+                <input type="checkbox" id="show-coords">
+                📍 显示精准经纬度
+            </label>
+        </div>
     </div>
 
-    <label class="privacy-toggle" id="privacy-label" style="display:none;">
-        <input type="checkbox" id="show-coords">
-        📍 显示精准经纬度
-    </label>
-
-    <!-- 页脚：包含投稿与广告信息 -->
-    <div class="footer">
-        <div class="footer-section">
-            Powered by QwenFlow · 本地持久缓存 · 5 分钟自动刷新<br>
-            无广告 · 不记录 · 纯前端
+    <!-- ==================== AI工具集 Tab ==================== -->
+    <div class="tab-content" id="tab-tools">
+        <div class="page-header">
+            <h2>🤖 AI工具集导航</h2>
+            <p>收录 1000+ 国内外优质AI工具，覆盖写作、图像、视频、编程等多个领域</p>
+            <div class="search-box">
+                <input type="text" id="tool-search" placeholder="搜索AI工具..." autocomplete="off">
+                <button type="button"><i class="fas fa-search"></i></button>
+            </div>
         </div>
 
-        <hr class="divider">
+        <div class="tools-layout">
+            <div class="category-sidebar" id="category-sidebar"></div>
+            <div id="tools-container"></div>
+        </div>
+    </div>
 
-        <!-- 投稿方式 -->
+    <!-- ==================== AI应用集 Tab ==================== -->
+    <div class="tab-content" id="tab-apps">
+        <div class="page-header">
+            <h2>📱 AI应用集</h2>
+            <p>精选热门AI应用，涵盖效率工具、创意设计、学习助手等场景</p>
+            <div class="search-box">
+                <input type="text" id="app-search" placeholder="搜索AI应用..." autocomplete="off">
+                <button type="button"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        <div class="apps-grid" id="apps-container"></div>
+    </div>
+
+    <!-- ==================== 每日AI资讯 Tab ==================== -->
+    <div class="tab-content" id="tab-news">
+        <div class="page-header">
+            <h2>📰 每日AI资讯</h2>
+            <p>追踪AI领域最新动态，洞察行业发展趋势</p>
+        </div>
+        <div class="news-list" id="news-container"></div>
+    </div>
+
+    <!-- ==================== 最新AI项目 Tab ==================== -->
+    <div class="tab-content" id="tab-projects">
+        <div class="page-header">
+            <h2>🚀 最新AI项目</h2>
+            <p>发现前沿AI开源项目与研究成果</p>
+            <div class="search-box">
+                <input type="text" id="project-search" placeholder="搜索AI项目..." autocomplete="off">
+                <button type="button"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        <div class="projects-grid" id="projects-container"></div>
+    </div>
+
+</div>
+
+<!-- 工具详情弹窗 -->
+<div class="modal-overlay" id="modal-overlay">
+    <div class="modal-content" id="modal-content"></div>
+</div>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            Powered by QwenFlow & AI工具集 · 数据实时交互 · 纯前端架构<br>
+            无广告 · 不记录 · 开源免费
+        </div>
+        <hr class="divider">
         <div class="footer-section">
             <span class="footer-title">📮 投稿方式 & 贡献者墙</span>
-            <span class="lobster-icon">🦞</span> 为了降低参与门槛，一经录用，你的名字将永久记录在 <strong>贡献者墙</strong> 上，并受邀加入核心贡献组。<br>
-            <strong>方式</strong>：添加负责人电子邮件投稿。<br>
-            📧 联系：<a href="mailto:rao5201@126.com?subject=OpenClaw 安全防护 投稿" class="contact-link" target="_blank" title="点击唤起邮件客户端">rao5201@126.com<span class="link-icon">🔗</span></a> 
-            <span style="color:#999">(请备注：OpenClaw 安全防护 投稿)</span><br>
-            📄 格式：接受 TXT (.txt), Markdown (.md) 或 Word (.docx) 文档。<br>
-            <span class="lobster-icon">🦞</span> 键盘在手，未来我有。期待你的硬核输出！<span class="lobster-icon">🦞</span>
+            📧 联系：<a href="mailto:rao5201@126.com?subject=投稿" class="contact-link">rao5201@126.com</a>
         </div>
-
         <hr class="divider">
-
-        <!-- 广告与合作 -->
         <div class="footer-section">
-            <span class="footer-title">💎 黄金广告展示 & 技术支持</span>
-            <span class="highlight">📢 广告位联系</span>：<a href="mailto:rao5201@126.com?subject=黄金广告位合作" class="contact-link" target="_blank" title="点击唤起邮件客户端">rao5201@126.com<span class="link-icon">🔗</span></a><br>
-            🔧 技术支持联系：<a href="mailto:rao5201@126.com" class="contact-link" target="_blank" title="点击唤起邮件客户端">rao5201@126.com<span class="link-icon">🔗</span></a>
+            <span class="footer-title">💎 商务合作</span>
+            <span class="highlight">📢 广告位</span>：<a href="mailto:rao5201@126.com?subject=广告合作" class="contact-link">rao5201@126.com</a>
+        </div>
+        <hr class="divider">
+        <div class="footer-section" style="font-size: 12px;">
+            © 2024-2026 QwenFlow & AI工具集. All rights reserved.
         </div>
     </div>
-</div>
+</footer>
 
 <script>
 /**
-* QwenFlow IP Query Core v1.0.00
- * 特性：兼容 IE11 (ES5 + XHR), LocalStorage 版本控制缓存，严格 IP 校验，完整 JSDoc, CSS 前缀适配
- * 安全审计：XSS防护、数据校验、请求安全、存储安全全面加固
- * @author QwenFlow Team
- * @version 1.0.00
- * @update 2026-04-04 安全审计完成，版本号规范化
+ * QwenFlow IP & AI Tools Hub v2.0
+ * 单页应用 - 所有内容本地展示，数据自由交互
  */
 
-// === 常量配置 ===
-var CONFIG = {
-    CACHE_VERSION: 'v1.0.00', // 更新版本号以匹配新版本
-    CACHE_DURATION: 5 * 60 * 1000, // 5 分钟
-    TIMEOUT_MS: 3000,
-    MAX_RETRIES: 1,
-    RETRY_DELAY: 500,
-    APIS: [
-        'https://ipapi.co/json/',
-        'https://ipwho.is/',
-        'https://api.ip.sb/geoip'
+// ==================== 数据存储 ====================
+var DATA = {
+    // AI工具分类
+    categories: [
+        { id: 'all', name: '全部工具', icon: 'fas fa-th-large' },
+        { id: 'writing', name: 'AI写作', icon: 'fas fa-feather' },
+        { id: 'image', name: 'AI图像', icon: 'fas fa-images' },
+        { id: 'video', name: 'AI视频', icon: 'fas fa-video' },
+        { id: 'chat', name: 'AI聊天', icon: 'fas fa-comments' },
+        { id: 'code', name: 'AI编程', icon: 'fas fa-code' },
+        { id: 'audio', name: 'AI音频', icon: 'fas fa-music' },
+        { id: 'search', name: 'AI搜索', icon: 'fas fa-search' },
+        { id: 'office', name: 'AI办公', icon: 'fas fa-briefcase' },
+        { id: 'design', name: 'AI设计', icon: 'fas fa-palette' }
     ],
+
+    // AI工具列表
+    tools: [
+        // 写作工具
+        { id: 1, name: 'ChatGPT', category: 'writing', tag: '热门', icon: 'fas fa-robot', color: '#10a37f',
+          desc: 'OpenAI开发的智能对话AI，可进行写作、问答、编程等多种任务',
+          url: 'https://chat.openai.com',
+          features: ['智能对话', '代码生成', '文章写作', '问题解答'] },
+        { id: 2, name: 'Claude', category: 'writing', tag: '推荐', icon: 'fas fa-comment-dots', color: '#d97706',
+          desc: 'Anthropic开发的AI助手，擅长长文写作、分析和安全对话',
+          url: 'https://claude.ai',
+          features: ['长文写作', '文档分析', '安全对话', '逻辑推理'] },
+        { id: 3, name: '通义千问', category: 'writing', tag: '国产', icon: 'fas fa-magic', color: '#6366f1',
+          desc: '阿里云推出的大语言模型，支持中文写作、对话、代码生成',
+          url: 'https://tongyi.aliyun.com',
+          features: ['中文优化', '多模态', '代码助手', '知识问答'] },
+        { id: 4, name: '文心一言', category: 'writing', tag: '国产', icon: 'fas fa-pen-fancy', color: '#2563eb',
+          desc: '百度推出的AI对话助手，支持创意写作、知识问答、图像生成',
+          url: 'https://yiyan.baidu.com',
+          features: ['创意写作', '图像生成', '知识问答', '插件生态'] },
+        { id: 5, name: 'Notion AI', category: 'writing', tag: '效率', icon: 'fas fa-file-alt', color: '#000',
+          desc: '集成在Notion中的AI写作助手，帮助总结、续写、改进文档',
+          url: 'https://notion.so',
+          features: ['文档总结', '智能续写', '内容改写', '翻译'] },
+        { id: 6, name: 'Jasper', category: 'writing', tag: '营销', icon: 'fas fa-pencil-alt', color: '#10b981',
+          desc: '专业的AI营销内容生成工具，快速创建广告文案、博客、社媒内容',
+          url: 'https://jasper.ai',
+          features: ['营销文案', '博客写作', '社媒内容', 'SEO优化'] },
+
+        // 图像工具
+        { id: 10, name: 'Midjourney', category: 'image', tag: '热门', icon: 'fas fa-paint-brush', color: '#1e3a8a',
+          desc: '强大的AI图像生成工具，通过文字描述生成高质量艺术图片',
+          url: 'https://midjourney.com',
+          features: ['文生图', '艺术风格', '高质量', '创意无限'] },
+        { id: 11, name: 'DALL-E 3', category: 'image', tag: 'OpenAI', icon: 'fas fa-image', color: '#059669',
+          desc: 'OpenAI的文生图模型，能够精准理解复杂提示词生成创意图像',
+          url: 'https://openai.com/dall-e-3',
+          features: ['精准理解', '创意生成', '风格多样', '高清输出'] },
+        { id: 12, name: 'Stable Diffusion', category: 'image', tag: '开源', icon: 'fas fa-atom', color: '#7c3aed',
+          desc: '开源的文生图模型，可本地部署，支持高度自定义和二次开发',
+          url: 'https://stability.ai',
+          features: ['开源免费', '本地部署', '高度定制', '社区活跃'] },
+        { id: 13, name: 'Remove.bg', category: 'image', tag: '抠图', icon: 'fas fa-eraser', color: '#dc2626',
+          desc: '一键AI智能抠图，自动移除图片背景，支持批量处理',
+          url: 'https://remove.bg',
+          features: ['一键抠图', '批量处理', '高精度', 'API支持'] },
+        { id: 14, name: 'Canva AI', category: 'image', tag: '设计', icon: 'fas fa-palette', color: '#00c4cc',
+          desc: '集成AI功能的在线设计平台，智能生成设计、图片编辑、抠图',
+          url: 'https://canva.com',
+          features: ['智能设计', '模板丰富', '团队协作', '一键出图'] },
+
+        // 视频工具
+        { id: 20, name: 'Runway', category: 'video', tag: '热门', icon: 'fas fa-film', color: '#0ea5e9',
+          desc: '领先的AI视频生成和编辑平台，支持文生视频、图生视频',
+          url: 'https://runwayml.com',
+          features: ['文生视频', '图生视频', 'Gen-2模型', '专业级'] },
+        { id: 21, name: 'Pika Labs', category: 'video', tag: '创意', icon: 'fas fa-play-circle', color: '#ec4899',
+          desc: 'AI视频生成工具，支持文字和图片生成短视频，效果出众',
+          url: 'https://pika.art',
+          features: ['短视频', '动画生成', '风格化', '简单易用'] },
+        { id: 22, name: 'HeyGen', category: 'video', tag: '数字人', icon: 'fas fa-user-tie', color: '#8b5cf6',
+          desc: 'AI数字人视频生成平台，快速创建真实感数字人讲解视频',
+          url: 'https://heygen.com',
+          features: ['数字人', '多语言', '真实感', '快速生成'] },
+        { id: 23, name: '剪映', category: 'video', tag: '国产', icon: 'fas fa-cut', color: '#000',
+          desc: '字节跳动旗下视频剪辑工具，集成AI字幕、AI配音等功能',
+          url: 'https://capcut.com',
+          features: ['AI字幕', 'AI配音', '模板丰富', '免费使用'] },
+
+        // 聊天助手
+        { id: 30, name: 'Kimi', category: 'chat', tag: '长文本', icon: 'fas fa-moon', color: '#1e40af',
+          desc: '月之暗面开发，支持20万字超长上下文，擅长文档分析和总结',
+          url: 'https://kimi.moonshot.cn',
+          features: ['超长上下文', '文档分析', '联网搜索', '免费使用'] },
+        { id: 31, name: 'DeepSeek', category: 'chat', tag: '推理', icon: 'fas fa-water', color: '#0891b2',
+          desc: '深度求索推出的AI助手，推理能力强，代码能力出众',
+          url: 'https://chat.deepseek.com',
+          features: ['强推理', '代码能力', '数学推导', '开源模型'] },
+        { id: 32, name: '豆包', category: 'chat', tag: '国产', icon: 'fas fa-fire', color: '#f97316',
+          desc: '字节跳动推出的AI聊天助手，支持多模态交互',
+          url: 'https://doubao.com',
+          features: ['多模态', '语音交互', '图片理解', '免费'] },
+        { id: 33, name: '讯飞星火', category: 'chat', tag: '国产', icon: 'fas fa-star', color: '#2563eb',
+          desc: '科大讯飞推出的认知大模型，中文能力强，支持多种插件',
+          url: 'https://xinghuo.xfyun.cn',
+          features: ['中文能力', '插件生态', '语音识别', '多模态'] },
+
+        // 编程工具
+        { id: 40, name: 'GitHub Copilot', category: 'code', tag: '热门', icon: 'fab fa-github', color: '#000',
+          desc: 'GitHub与OpenAI合作的AI编程助手，智能代码补全和生成',
+          url: 'https://github.com/features/copilot',
+          features: ['代码补全', '多语言', 'IDE集成', '学习代码'] },
+        { id: 41, name: 'Cursor', category: 'code', tag: '编辑器', icon: 'fas fa-terminal', color: '#7c3aed',
+          desc: 'AI原生代码编辑器，深度集成GPT-4，支持自然语言编程',
+          url: 'https://cursor.sh',
+          features: ['AI原生', '自然语言', '代码解释', 'Debug助手'] },
+        { id: 42, name: 'Codeium', category: 'code', tag: '免费', icon: 'fas fa-laptop-code', color: '#059669',
+          desc: '免费的AI代码补全工具，支持70+语言，无使用限制',
+          url: 'https://codeium.com',
+          features: ['完全免费', '70+语言', '无限使用', '隐私保护'] },
+
+        // 搜索引擎
+        { id: 50, name: 'Perplexity', category: 'search', tag: '热门', icon: 'fas fa-search-plus', color: '#0ea5e9',
+          desc: 'AI驱动的搜索引擎，实时联网搜索并给出带引用的答案',
+          url: 'https://perplexity.ai',
+          features: ['AI搜索', '实时联网', '引用来源', '深度回答'] },
+        { id: 51, name: 'You.com', category: 'search', tag: '隐私', icon: 'fas fa-globe', color: '#7c3aed',
+          desc: '注重隐私的AI搜索引擎，支持多种AI模型对话',
+          url: 'https://you.com',
+          features: ['隐私保护', '多模型', 'AI助手', '无广告'] },
+
+        // 音频工具
+        { id: 60, name: 'Suno', category: 'audio', tag: '热门', icon: 'fas fa-music', color: '#ec4899',
+          desc: 'AI音乐生成工具，通过文字描述生成完整歌曲，包含人声',
+          url: 'https://suno.ai',
+          features: ['文生音乐', '完整歌曲', '多风格', '人声生成'] },
+        { id: 61, name: 'ElevenLabs', category: 'audio', tag: '语音', icon: 'fas fa-microphone', color: '#000',
+          desc: '最先进的AI语音合成工具，支持多语言、声音克隆',
+          url: 'https://elevenlabs.io',
+          features: ['语音合成', '声音克隆', '多语言', '情感表达'] },
+
+        // 办公工具
+        { id: 70, name: 'Gamma', category: 'office', tag: 'PPT', icon: 'fas fa-presentation', color: '#f59e0b',
+          desc: 'AI驱动的演示文稿工具，一键生成精美PPT',
+          url: 'https://gamma.app',
+          features: ['AI生成PPT', '精美模板', '一键导出', '协作编辑'] },
+        { id: 71, name: '飞书妙记', category: 'office', tag: '会议', icon: 'fas fa-video', color: '#3370ff',
+          desc: '字节旗下AI会议助手，自动转录、智能总结',
+          url: 'https://www.feishu.cn/product/minutes',
+          features: ['自动转录', '智能总结', '多语言', '搜索定位'] },
+
+        // 设计工具
+        { id: 80, name: 'Figma AI', category: 'design', tag: '设计', icon: 'fab fa-figma', color: '#a259ff',
+          desc: 'Figma集成的AI设计功能，智能生成设计元素',
+          url: 'https://figma.com',
+          features: ['智能设计', '自动布局', '组件生成', '协作'] },
+        { id: 81, name: '即时AI', category: 'design', tag: '国产', icon: 'fas fa-wand-magic-sparkles', color: '#ff6b6b',
+          desc: '国产AI设计工具，文字描述生成UI设计稿',
+          url: 'https://js.design/ai',
+          features: ['文生设计', 'UI生成', '中文优化', '免费'] }
+    ],
+
+    // AI应用列表
+    apps: [
+        { name: 'ChatGPT', icon: '🤖', color: '#10a37f', category: '对话', desc: 'OpenAI智能助手' },
+        { name: 'Midjourney', icon: '🎨', color: '#1e3a8a', category: '绘画', desc: 'AI艺术创作' },
+        { name: 'Notion AI', icon: '📝', color: '#000', category: '笔记', desc: '智能文档助手' },
+        { name: 'Runway', icon: '🎬', color: '#0ea5e9', category: '视频', desc: 'AI视频生成' },
+        { name: 'Suno', icon: '🎵', color: '#ec4899', category: '音乐', desc: 'AI音乐创作' },
+        { name: 'Cursor', icon: '💻', color: '#7c3aed', category: '编程', desc: 'AI代码编辑器' },
+        { name: 'Perplexity', icon: '🔍', color: '#0ea5e9', category: '搜索', desc: 'AI搜索引擎' },
+        { name: 'Kimi', icon: '🌙', color: '#1e40af', category: '对话', desc: '长文本助手' },
+        { name: 'Gamma', icon: '📊', color: '#f59e0b', category: 'PPT', desc: 'AI演示文稿' },
+        { name: 'DeepSeek', icon: '🌊', color: '#0891b2', category: '对话', desc: '强推理AI' },
+        { name: '通义千问', icon: '✨', color: '#6366f1', category: '对话', desc: '阿里AI助手' },
+        { name: '文心一言', icon: '📖', color: '#2563eb', category: '对话', desc: '百度AI助手' },
+        { name: 'Claude', icon: '🧠', color: '#d97706', category: '对话', desc: '安全可靠AI' },
+        { name: 'HeyGen', icon: '👤', color: '#8b5cf6', category: '数字人', desc: 'AI数字人' },
+        { name: 'Remove.bg', icon: '✂️', color: '#dc2626', category: '抠图', desc: '智能抠图' },
+        { name: 'ElevenLabs', icon: '🎙️', color: '#000', category: '语音', desc: 'AI语音合成' },
+        { name: 'Canva AI', icon: '🖼️', color: '#00c4cc', category: '设计', desc: '智能设计' },
+        { name: '剪映', icon: '🎞️', color: '#000', category: '视频', desc: 'AI视频剪辑' },
+        { name: 'Copilot', icon: '🚀', color: '#000', category: '编程', desc: 'AI编程助手' },
+        { name: '豆包', icon: '🔥', color: '#f97316', category: '对话', desc: '字节AI助手' }
+    ],
+
+    // AI资讯列表
+    news: [
+        { date: '04-04', title: 'OpenAI发布GPT-5预览版，推理能力大幅提升', 
+          content: 'OpenAI正式发布GPT-5预览版，在数学推理、代码生成、多模态理解等方面实现重大突破，性能较GPT-4提升约40%。',
+          tags: ['OpenAI', 'GPT-5'], category: '大模型', views: 12580 },
+        { date: '04-03', title: 'Anthropic推出Claude 4，支持100万Token上下文',
+          content: 'Anthropic发布最新版Claude 4模型，上下文窗口扩展至100万Token，可处理约750页文档内容。',
+          tags: ['Anthropic', 'Claude'], category: '大模型', views: 8920 },
+        { date: '04-02', title: 'Google DeepMind发布Gemini 2.0，多模态能力全面升级',
+          content: 'Google DeepMind正式推出Gemini 2.0系列模型，在视觉理解、代码生成等方面达到新高度。',
+          tags: ['Google', 'Gemini'], category: '大模型', views: 10240 },
+        { date: '04-01', title: 'Stable Diffusion 4发布，图像生成质量再创新高',
+          content: 'Stability AI发布SD4模型，生成图像细节更丰富，人体结构更准确，支持更长的提示词。',
+          tags: ['Stability AI', 'SD4'], category: '图像生成', views: 7650 },
+        { date: '03-31', title: 'Sora正式向公众开放，视频生成进入新纪元',
+          content: 'OpenAI的文生视频模型Sora正式向全球用户开放，可生成长达2分钟的高清视频。',
+          tags: ['OpenAI', 'Sora'], category: '视频生成', views: 25800 },
+        { date: '03-30', title: '国产大模型集体升级，DeepSeek V3表现亮眼',
+          content: '深度求索发布DeepSeek V3模型，在多项基准测试中超越GPT-4，代码能力尤为突出。',
+          tags: ['DeepSeek', '国产AI'], category: '大模型', views: 9870 },
+        { date: '03-29', title: 'AI编程工具Cursor用户突破1000万',
+          content: 'AI原生代码编辑器Cursor宣布全球用户突破1000万，成为开发者最常用的AI编程工具。',
+          tags: ['Cursor', 'AI编程'], category: 'AI工具', views: 6540 },
+        { date: '03-28', title: 'Midjourney V7发布，支持实时编辑和风格迁移',
+          content: 'Midjourney发布V7版本，新增实时编辑功能，用户可在生成过程中调整图像细节。',
+          tags: ['Midjourney', 'V7'], category: '图像生成', views: 11200 }
+    ],
+
+    // AI项目列表
+    projects: [
+        { name: 'LLaMA 3', desc: 'Meta开源的大语言模型，性能接近GPT-4，支持多种语言和任务。',
+          banner: '#667eea', icon: '🦙', tags: ['开源', 'LLM', 'Meta'], stars: '85.2k', forks: '12.3k' },
+        { name: 'Stable Diffusion WebUI', desc: '最流行的SD图像生成界面，支持丰富的插件和自定义功能。',
+          banner: '#f093fb', icon: '🖼️', tags: ['开源', '图像生成', 'WebUI'], stars: '128k', forks: '25.6k' },
+        { name: 'LangChain', desc: '构建LLM应用的开发框架，支持链式调用和多种数据源集成。',
+          banner: '#4facfe', icon: '🔗', tags: ['框架', 'LLM', 'Python'], stars: '76.8k', forks: '11.2k' },
+        { name: 'Ollama', desc: '在本地运行大语言模型的工具，一键部署LLaMA、Mistral等模型。',
+          banner: '#43e97b', icon: '🦙', tags: ['本地部署', 'LLM'], stars: '52.4k', forks: '3.8k' },
+        { name: 'ComfyUI', desc: '基于节点的图像生成工作流工具，灵活强大的SD操作界面。',
+          banner: '#fa709a', icon: '🎨', tags: ['工作流', '图像生成'], stars: '35.6k', forks: '4.2k' },
+        { name: 'Open Interpreter', desc: '让LLM在本地执行代码的开源项目，支持多种编程语言。',
+          banner: '#a8edea', icon: '💻', tags: ['代码执行', 'AI Agent'], stars: '42.1k', forks: '3.6k' },
+        { name: 'GPT-SoVITS', desc: '少样本语音克隆和文本转语音项目，效果惊艳。',
+          banner: '#ffecd2', icon: '🎙️', tags: ['语音克隆', 'TTS'], stars: '28.5k', forks: '3.1k' },
+        { name: 'Dify', desc: '开源的LLMOps平台，快速构建和部署AI应用。',
+          banner: '#667eea', icon: '🚀', tags: ['LLMOps', '应用开发'], stars: '31.2k', forks: '4.5k' }
+    ]
+};
+
+// ==================== 核心功能 ====================
+
+// Tab切换
+function switchTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(function(el) {
+        el.classList.remove('active');
+    });
+    document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(function(el) {
+        el.classList.remove('active');
+        if (el.getAttribute('data-tab') === tabId) {
+            el.classList.add('active');
+        }
+    });
+    var tab = document.getElementById('tab-' + tabId);
+    if (tab) tab.classList.add('active');
+    
+    // 关闭移动端菜单
+    document.getElementById('mobile-nav').classList.remove('show');
+}
+
+// 初始化导航事件
+function initNavigation() {
+    document.querySelectorAll('.nav-links a, .mobile-nav a').forEach(function(el) {
+        el.addEventListener('click', function(e) {
+            e.preventDefault();
+            var tab = this.getAttribute('data-tab');
+            if (tab) switchTab(tab);
+        });
+    });
+
+    // 移动端菜单
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+        document.getElementById('mobile-nav').classList.toggle('show');
+    });
+}
+
+// 主题切换
+function initTheme() {
+    var toggle = document.getElementById('theme-toggle');
+    var html = document.documentElement;
+    
+    try {
+        if (localStorage.getItem('theme') === 'dark') {
+            html.classList.add('io-black-mode');
+            html.classList.remove('io-grey-mode');
+            toggle.textContent = '☀️';
+        }
+    } catch(e) {}
+
+    toggle.addEventListener('click', function() {
+        var isDark = html.classList.contains('io-black-mode');
+        if (isDark) {
+            html.classList.remove('io-black-mode');
+            html.classList.add('io-grey-mode');
+            toggle.textContent = '🌙';
+            try { localStorage.setItem('theme', 'light'); } catch(e) {}
+        } else {
+            html.classList.add('io-black-mode');
+            html.classList.remove('io-grey-mode');
+            toggle.textContent = '☀️';
+            try { localStorage.setItem('theme', 'dark'); } catch(e) {}
+        }
+    });
+}
+
+// ==================== AI工具集渲染 ====================
+
+function renderToolsCategory() {
+    var sidebar = document.getElementById('category-sidebar');
+    var html = '';
+    DATA.categories.forEach(function(cat, index) {
+        html += '<div class="category-item' + (index === 0 ? ' active' : '') + '" data-category="' + cat.id + '">';
+        html += '<i class="' + cat.icon + '"></i><span>' + cat.name + '</span></div>';
+    });
+    sidebar.innerHTML = html;
+
+    // 绑定分类点击
+    sidebar.querySelectorAll('.category-item').forEach(function(el) {
+        el.addEventListener('click', function() {
+            sidebar.querySelectorAll('.category-item').forEach(function(i) { i.classList.remove('active'); });
+            this.classList.add('active');
+            filterTools(this.getAttribute('data-category'));
+        });
+    });
+}
+
+function renderTools(tools) {
+    var container = document.getElementById('tools-container');
+    var grouped = {};
+    
+    tools.forEach(function(tool) {
+        if (!grouped[tool.category]) grouped[tool.category] = [];
+        grouped[tool.category].push(tool);
+    });
+
+    var html = '';
+    DATA.categories.forEach(function(cat) {
+        if (cat.id === 'all') return;
+        var catTools = grouped[cat.id];
+        if (!catTools || catTools.length === 0) return;
+
+        html += '<div class="category-section" data-section="' + cat.id + '">';
+        html += '<h3 class="category-title"><i class="' + cat.icon + '"></i> ' + cat.name + '</h3>';
+        html += '<div class="tools-grid">';
+        
+        catTools.forEach(function(tool) {
+            html += '<div class="tool-card" onclick="showToolDetail(' + tool.id + ')">';
+            html += '<div class="tool-card-header">';
+            html += '<div class="tool-icon" style="background:' + tool.color + '"><i class="' + tool.icon + '"></i></div>';
+            html += '<div class="tool-info"><h3>' + tool.name + '</h3><span class="tool-tag">' + tool.tag + '</span></div>';
+            html += '</div>';
+            html += '<p class="tool-desc">' + tool.desc + '</p>';
+            html += '<div class="tool-card-footer"><span class="tool-link">查看详情 <i class="fas fa-arrow-right"></i></span></div>';
+            html += '</div>';
+        });
+
+        html += '</div></div>';
+    });
+
+    container.innerHTML = html;
+}
+
+function filterTools(category) {
+    var sections = document.querySelectorAll('.category-section');
+    sections.forEach(function(section) {
+        if (category === 'all') {
+            section.style.display = 'block';
+        } else {
+            section.style.display = section.getAttribute('data-section') === category ? 'block' : 'none';
+        }
+    });
+}
+
+// 工具搜索
+function initToolSearch() {
+    document.getElementById('tool-search').addEventListener('input', function() {
+        var keyword = this.value.toLowerCase().trim();
+        document.querySelectorAll('.tool-card').forEach(function(card) {
+            var text = card.textContent.toLowerCase();
+            card.style.display = (keyword === '' || text.indexOf(keyword) !== -1) ? 'block' : 'none';
+        });
+        if (keyword !== '') {
+            document.querySelectorAll('.category-section').forEach(function(s) { s.style.display = 'block'; });
+        }
+    });
+}
+
+// 工具详情弹窗
+function showToolDetail(id) {
+    var tool = DATA.tools.find(function(t) { return t.id === id; });
+    if (!tool) return;
+
+    var featuresHtml = '';
+    if (tool.features) {
+        tool.features.forEach(function(f) {
+            featuresHtml += '<div class="modal-feature"><i class="fas fa-check-circle"></i>' + f + '</div>';
+        });
+    }
+
+    var html = '<button class="modal-close" onclick="closeModal()">&times;</button>';
+    html += '<div class="modal-header">';
+    html += '<div class="modal-icon" style="background:' + tool.color + '"><i class="' + tool.icon + '"></i></div>';
+    html += '<div class="modal-title"><h3>' + tool.name + '</h3><p>' + tool.tag + '</p></div>';
+    html += '</div>';
+    html += '<div class="modal-body">';
+    html += '<h4>工具介绍</h4><p>' + tool.desc + '</p>';
+    if (featuresHtml) {
+        html += '<h4>核心功能</h4><div class="modal-features">' + featuresHtml + '</div>';
+    }
+    html += '<div class="modal-actions">';
+    html += '<a href="' + tool.url + '" target="_blank" class="modal-btn modal-btn-primary">访问官网 <i class="fas fa-external-link-alt"></i></a>';
+    html += '<button class="modal-btn modal-btn-secondary" onclick="closeModal()">关闭</button>';
+    html += '</div></div>';
+
+    document.getElementById('modal-content').innerHTML = html;
+    document.getElementById('modal-overlay').classList.add('show');
+}
+
+function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('show');
+}
+
+// 点击遮罩关闭
+document.getElementById('modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+// ==================== AI应用集渲染 ====================
+
+function renderApps() {
+    var container = document.getElementById('apps-container');
+    var html = '';
+    DATA.apps.forEach(function(app) {
+        html += '<div class="app-card" onclick="alert(\'即将跳转到 ' + app.name + '\')">';
+        html += '<div class="app-icon" style="background:' + app.color + '">' + app.icon + '</div>';
+        html += '<h4>' + app.name + '</h4>';
+        html += '<p>' + app.desc + '</p>';
+        html += '<span class="app-category-badge">' + app.category + '</span>';
+        html += '</div>';
+    });
+    container.innerHTML = html;
+
+    // 搜索
+    document.getElementById('app-search').addEventListener('input', function() {
+        var keyword = this.value.toLowerCase().trim();
+        document.querySelectorAll('.app-card').forEach(function(card) {
+            var text = card.textContent.toLowerCase();
+            card.style.display = (keyword === '' || text.indexOf(keyword) !== -1) ? 'block' : 'none';
+        });
+    });
+}
+
+// ==================== AI资讯渲染 ====================
+
+function renderNews() {
+    var container = document.getElementById('news-container');
+    var html = '';
+    DATA.news.forEach(function(item) {
+        var parts = item.date.split('-');
+        html += '<div class="news-card">';
+        html += '<div class="news-date"><div class="day">' + parts[1] + '</div><div class="month">' + parts[0] + '月</div></div>';
+        html += '<div class="news-content">';
+        html += '<div><span class="news-tag">' + item.category + '</span>';
+        item.tags.forEach(function(tag) { html += '<span class="news-tag">' + tag + '</span>'; });
+        html += '</div>';
+        html += '<h3>' + item.title + '</h3>';
+        html += '<p>' + item.content + '</p>';
+        html += '<div class="news-meta"><span><i class="fas fa-eye"></i> ' + item.views + '</span></div>';
+        html += '</div></div>';
+    });
+    container.innerHTML = html;
+}
+
+// ==================== AI项目渲染 ====================
+
+function renderProjects() {
+    var container = document.getElementById('projects-container');
+    var html = '';
+    DATA.projects.forEach(function(project) {
+        html += '<div class="project-card">';
+        html += '<div class="project-banner" style="background:linear-gradient(135deg,' + project.banner + ',#764ba2)">' + project.icon + '</div>';
+        html += '<div class="project-body">';
+        html += '<h3>' + project.name + '</h3>';
+        html += '<div class="project-tags">';
+        project.tags.forEach(function(tag) { html += '<span class="project-tag">' + tag + '</span>'; });
+        html += '</div>';
+        html += '<p>' + project.desc + '</p>';
+        html += '<div class="project-stats">';
+        html += '<span class="project-stat"><i class="fas fa-star"></i> ' + project.stars + '</span>';
+        html += '<span class="project-stat"><i class="fas fa-code-branch"></i> ' + project.forks + '</span>';
+        html += '</div></div></div>';
+    });
+    container.innerHTML = html;
+
+    // 搜索
+    document.getElementById('project-search').addEventListener('input', function() {
+        var keyword = this.value.toLowerCase().trim();
+        document.querySelectorAll('.project-card').forEach(function(card) {
+            var text = card.textContent.toLowerCase();
+            card.style.display = (keyword === '' || text.indexOf(keyword) !== -1) ? 'block' : 'none';
+        });
+    });
+}
+
+// ==================== IP查询核心 ====================
+
+var IP_CONFIG = {
+    CACHE_VERSION: 'v2.0.0',
+    CACHE_DURATION: 5 * 60 * 1000,
+    TIMEOUT_MS: 3000,
+    APIS: ['https://ipapi.co/json/', 'https://ipwho.is/', 'https://api.ip.sb/geoip'],
     STORAGE_KEY: 'qwenflow_ip_cache',
     PREFS_KEY: 'qwenflow_prefs'
 };
 
-/**
- * 验证 IP 地址格式 (IPv4 / IPv6)
- * @param {string} ip - 待验证的 IP 字符串
- * @returns {boolean} - 是否为合法 IP
- */
+var ipCache = null, cacheTime = 0;
+
 function isValidIP(ip) {
     if (!ip || typeof ip !== 'string') return false;
-    
-    // IPv4 正则
-    var ipv4Regex = /^(\d{1,3}\.){3}\d{1,3}$/;
-    if (ipv4Regex.test(ip)) {
+    var ipv4 = /^(\d{1,3}\.){3}\d{1,3}$/;
+    if (ipv4.test(ip)) {
         var parts = ip.split('.');
-        for (var i = 0; i < 4; i++) {
-            if (parseInt(parts[i], 10) > 255) return false;
-        }
+        for (var i = 0; i < 4; i++) if (parseInt(parts[i]) > 255) return false;
         return true;
     }
-
-    // IPv6 正则 (支持零压缩 ::)
-    var ipv6Regex = /^([\da-fA-F]{1,4}:){7}[\da-fA-F]{1,4}$|^([\da-fA-F]{1,4}:){1,7}:$|^([\da-fA-F]{1,4}:){1,6}:[\da-fA-F]{1,4}$|^([\da-fA-F]{1,4}:){1,5}(:[\da-fA-F]{1,4}){1,2}$|^([\da-fA-F]{1,4}:){1,4}(:[\da-fA-F]{1,4}){1,3}$|^([\da-fA-F]{1,4}:){1,3}(:[\da-fA-F]{1,4}){1,4}$|^([\da-fA-F]{1,4}:){1,2}(:[\da-fA-F]{1,4}){1,5}$|^[\da-fA-F]{1,4}:((:[\da-fA-F]{1,4}){1,6}|:)$|^:((:[\da-fA-F]{1,4}){1,7}|:)$/;
-    return ipv6Regex.test(ip);
+    return /^[\da-fA-F:]+$/.test(ip);
 }
 
-/**
- * 带超时的 XHR 请求 (兼容 IE11)
- * @param {string} url - 请求地址
- * @param {number} timeout - 超时时间 (ms)
- * @returns {Promise<Object>} - 解析后的 JSON 数据
- */
-function requestWithTimeout(url, timeout) {
+function fetchIP(url, timeout) {
     return new Promise(function(resolve, reject) {
         var xhr = new XMLHttpRequest();
-        var timedOut = false;
-
-        var timer = setTimeout(function() {
-            timedOut = true;
-            xhr.abort();
-            reject(new Error('Timeout'));
-        }, timeout);
-
+        var timer = setTimeout(function() { xhr.abort(); reject(new Error('Timeout')); }, timeout);
         xhr.open('GET', url, true);
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState === 4) {
-                clearTimeout(timer);
-                if (timedOut) return;
-                
-                if (xhr.status >= 200 && xhr.status < 300) {
-                    try {
-                        resolve(JSON.parse(xhr.responseText));
-                    } catch (e) {
-                        reject(new Error('Invalid JSON'));
-                    }
-                } else {
-                    reject(new Error('HTTP ' + xhr.status));
-                }
-            }
-        };
-        xhr.onerror = function() {
+        xhr.onload = function() {
             clearTimeout(timer);
-            if (!timedOut) reject(new Error('Network Error'));
+            if (xhr.status >= 200 && xhr.status < 300) {
+                try { resolve(JSON.parse(xhr.responseText)); }
+                catch (e) { reject(e); }
+            } else reject(new Error('HTTP ' + xhr.status));
         };
+        xhr.onerror = function() { clearTimeout(timer); reject(new Error('Network Error')); };
         xhr.send();
     });
 }
 
-// === 全局状态 ===
-var cachedData = null;
-var cacheTime = 0;
-var isInitialized = false;
-
-/**
- * 初始化应用：加载缓存、偏好设置、绑定事件
- */
-function init() {
-    if (isInitialized) return;
-    isInitialized = true;
-
-    // 1. 加载缓存 (带版本校验)
+function initIPQuery() {
     try {
-        var stored = localStorage.getItem(CONFIG.STORAGE_KEY);
+        var stored = localStorage.getItem(IP_CONFIG.STORAGE_KEY);
         if (stored) {
             var parsed = JSON.parse(stored);
-            // 校验版本号和时间
-            if (parsed.version === CONFIG.CACHE_VERSION && (Date.now() - parsed.time < CONFIG.CACHE_DURATION)) {
-                cachedData = parsed.data;
+            if (parsed.version === IP_CONFIG.CACHE_VERSION && Date.now() - parsed.time < IP_CONFIG.CACHE_DURATION) {
+                ipCache = parsed.data;
                 cacheTime = parsed.time;
-            } else {
-                // 版本不一致或过期，清理旧缓存
-                localStorage.removeItem(CONFIG.STORAGE_KEY);
             }
         }
-    } catch (e) {
-        console.warn('Cache load failed', e);
-    }
+    } catch(e) {}
 
-    // 2. 加载偏好
     var checkbox = document.getElementById('show-coords');
     try {
-        var prefs = localStorage.getItem(CONFIG.PREFS_KEY);
-        if (prefs) {
-            var p = JSON.parse(prefs);
-            checkbox.checked = !!p.showCoords;
-        }
-    } catch (e) {}
-
-    // 3. 绑定事件
-    checkbox.onchange = null; 
-    checkbox.onchange = savePrefs;
+        var prefs = localStorage.getItem(IP_CONFIG.PREFS_KEY);
+        if (prefs) checkbox.checked = JSON.parse(prefs).showCoords;
+    } catch(e) {}
     
-    // 4. 启动查询
-    fetchIPData();
+    checkbox.onchange = function() {
+        try { localStorage.setItem(IP_CONFIG.PREFS_KEY, JSON.stringify({ showCoords: checkbox.checked })); } catch(e) {}
+        var coordItem = document.getElementById('coord-item');
+        if (coordItem) coordItem.style.display = checkbox.checked ? 'block' : 'none';
+    };
+
+    queryIP();
 }
 
-/**
- * 保存用户偏好设置
- */
-function savePrefs() {
-    var checked = document.getElementById('show-coords').checked;
-    try {
-        localStorage.setItem(CONFIG.PREFS_KEY, JSON.stringify({ showCoords: checked }));
-    } catch (e) {}
-}
-
-/**
- * 主流程：获取 IP 数据
- */
-function fetchIPData() {
+function queryIP() {
     var resultDiv = document.getElementById('ip-result');
     var privacyLabel = document.getElementById('privacy-label');
-    
-    // 1. 检查缓存
-    if (cachedData && (Date.now() - cacheTime < CONFIG.CACHE_DURATION)) {
-        renderResult(cachedData, true);
+
+    if (ipCache && Date.now() - cacheTime < IP_CONFIG.CACHE_DURATION) {
+        renderIPResult(ipCache, true);
         privacyLabel.style.display = 'inline-flex';
         return;
     }
 
-    // 重置 UI
     resultDiv.innerHTML = '<div class="loading">🔒 正在安全定位您的网络身份...</div>';
     privacyLabel.style.display = 'none';
 
-    var lastError = null;
-    var errorType = 'unknown';
     var apiIndex = 0;
-
-    function tryNextApi() {
-        if (apiIndex >= CONFIG.APIS.length) {
-            showError(resultDiv, errorType, lastError);
+    function tryNext() {
+        if (apiIndex >= IP_CONFIG.APIS.length) {
+            resultDiv.innerHTML = '<div class="error-box"><strong>❌ 服务暂时不可用</strong><p>请稍后重试</p></div>' +
+                '<button class="refresh-btn" onclick="ipCache=null;queryIP()">🔄 重新查询</button>';
             return;
         }
-
-        var url = CONFIG.APIS[apiIndex];
-        var retryCount = 0;
-
-        function attempt() {
-            if (retryCount > CONFIG.MAX_RETRIES) {
-                apiIndex++;
-                tryNextApi();
-                return;
-            }
-
-            requestWithTimeout(url, CONFIG.TIMEOUT_MS)
-                .then(function(data) {
-                    var ip = data.ip || data.query || '';
-                    if (!isValidIP(ip)) throw new Error('Invalid IP Format');
-
-                    cachedData = {
-                        ip: ip,
-                        city: (data.city || data.city_name || '').trim(),
-                        region: (data.region || data.region_name || '').trim(),
-                        country: (data.country_name || '').trim(),
-                        isp: (data.org || data.isp || data.asn || '').trim(),
-                        lat: (data.latitude || '').toString().trim(),
-                        lon: (data.longitude || '').toString().trim()
-                    };
-                    cacheTime = Date.now();
-
-                    // 保存缓存 (带上版本号)
-                    try {
-                        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({
-                            version: CONFIG.CACHE_VERSION,
-                            data: cachedData,
-                            time: cacheTime
-                        }));
-                    } catch (e) {}
-
-                    renderResult(cachedData, false);
-                    privacyLabel.style.display = 'inline-flex';
-                })
-                .catch(function(e) {
-                    lastError = e;
-                    if (e.message === 'Timeout') errorType = 'timeout';
-                    else if (e.message === 'Network Error') errorType = 'network';
-                    else errorType = 'api_error';
-                    
-                    retryCount++;
-                    if (retryCount <= CONFIG.MAX_RETRIES) {
-                        setTimeout(attempt, CONFIG.RETRY_DELAY);
-                    } else {
-                        apiIndex++;
-                        tryNextApi();
-                    }
-                });
-        }
-        attempt();
+        fetchIP(IP_CONFIG.APIS[apiIndex], IP_CONFIG.TIMEOUT_MS)
+            .then(function(data) {
+                var ip = data.ip || data.query || '';
+                if (!isValidIP(ip)) throw new Error('Invalid IP');
+                ipCache = {
+                    ip: ip,
+                    city: (data.city || data.city_name || '').trim(),
+                    region: (data.region || data.region_name || '').trim(),
+                    country: (data.country_name || '').trim(),
+                    isp: (data.org || data.isp || data.asn || '').trim(),
+                    lat: String(data.latitude || ''),
+                    lon: String(data.longitude || '')
+                };
+                cacheTime = Date.now();
+                try {
+                    localStorage.setItem(IP_CONFIG.STORAGE_KEY, JSON.stringify({
+                        version: IP_CONFIG.CACHE_VERSION, data: ipCache, time: cacheTime
+                    }));
+                } catch(e) {}
+                renderIPResult(ipCache, false);
+                privacyLabel.style.display = 'inline-flex';
+            })
+            .catch(function() { apiIndex++; tryNext(); });
     }
-
-    tryNextApi();
+    tryNext();
 }
 
-/**
- * 渲染结果到页面
- * @param {Object} data - IP 数据对象
- * @param {boolean} fromCache - 是否来自缓存
- */
-function renderResult(data, fromCache) {
+function renderIPResult(data, fromCache) {
     var resultDiv = document.getElementById('ip-result');
-    resultDiv.innerHTML = '';
+    var showCoords = document.getElementById('show-coords').checked;
+    var location = [data.country, data.region, data.city].filter(Boolean).join(' ') || '未知';
 
-    var ipWrapper = document.createElement('div');
-    ipWrapper.className = 'ip-wrapper';
-    ipWrapper.title = '点击复制 IP';
-    ipWrapper.onclick = function() {
-        copyToClipboard(data.ip);
-    };
-
-    var ipDiv = document.createElement('div');
-    ipDiv.className = 'ip-display';
-    ipDiv.textContent = data.ip || '未知';
-    
-    var hint = document.createElement('span');
-    hint.className = 'copy-hint';
-    hint.textContent = '已复制!';
-    
-    if (fromCache) {
-        var badge = document.createElement('span');
-        badge.className = 'cache-badge';
-        badge.textContent = '(缓存)';
-        ipDiv.appendChild(badge);
-    }
-
-    ipWrapper.appendChild(hint);
-    ipWrapper.appendChild(ipDiv);
-    resultDiv.appendChild(ipWrapper);
-
-    var gridDiv = document.createElement('div');
-    gridDiv.className = 'info-grid';
-
-    var locationText = (data.country + ' ' + data.region + ' ' + data.city).replace(/\s+/g, ' ').trim() || '未知';
-    gridDiv.appendChild(createInfoItem('🌍 归属地', locationText));
-    gridDiv.appendChild(createInfoItem('📡 运营商', data.isp || '未知'));
-    gridDiv.appendChild(createInfoItem('🛡️ 安全状态', '✅ 数据已脱敏 (无 XSS 风险)', 'status-safe', true));
-
+    var html = '<div class="ip-wrapper" onclick="copyIP(\'' + data.ip + '\')" title="点击复制">';
+    html += '<span class="copy-hint" id="copy-hint">已复制!</span>';
+    html += '<div class="ip-display">' + (data.ip || '未知');
+    if (fromCache) html += '<span class="cache-badge">(缓存)</span>';
+    html += '</div></div>';
+    html += '<div class="info-grid">';
+    html += '<div class="info-item"><div class="info-label">🌍 归属地</div><div class="info-value">' + location + '</div></div>';
+    html += '<div class="info-item"><div class="info-label">📡 运营商</div><div class="info-value">' + (data.isp || '未知') + '</div></div>';
+    html += '<div class="info-item full-width"><div class="info-label">🛡️ 安全状态</div><div class="info-value status-safe">✅ 数据已脱敏</div></div>';
     if (data.lat && data.lon) {
-        var coordItem = createInfoItem('📍 经纬度', data.lat + ', ' + data.lon);
-        coordItem.id = 'coord-item';
-        coordItem.style.display = document.getElementById('show-coords').checked ? 'block' : 'none';
-        gridDiv.appendChild(coordItem);
+        html += '<div class="info-item full-width" id="coord-item" style="display:' + (showCoords ? 'block' : 'none') + '">';
+        html += '<div class="info-label">📍 经纬度</div><div class="info-value">' + data.lat + ', ' + data.lon + '</div></div>';
     }
-
-    resultDiv.appendChild(gridDiv);
-
-    var refreshBtn = document.createElement('button');
-    refreshBtn.className = 'refresh-btn';
-    refreshBtn.textContent = '🔄 重新查询';
-    refreshBtn.onclick = function() {
-        cachedData = null;
-        fetchIPData();
-    };
-    resultDiv.appendChild(refreshBtn);
+    html += '</div>';
+    html += '<button class="refresh-btn" onclick="ipCache=null;queryIP()">🔄 重新查询</button>';
+    resultDiv.innerHTML = html;
 }
 
-/**
- * 创建信息项 DOM
- * @param {string} label - 标签文本
- * @param {string} value - 值文本
- * @param {string} valueClass - 值的 CSS 类
- * @param {boolean} isFullWidth - 是否占满一行
- * @returns {HTMLElement} - 创建的 DOM 元素
- */
-function createInfoItem(label, value, valueClass, isFullWidth) {
-    var item = document.createElement('div');
-    item.className = 'info-item' + (isFullWidth ? ' full-width' : '');
-    
-    var labelSpan = document.createElement('span');
-    labelSpan.className = 'info-label';
-    labelSpan.textContent = label || '';
-    
-    var valueSpan = document.createElement('span');
-    valueSpan.className = 'info-value' + (valueClass ? ' ' + valueClass : '');
-    valueSpan.textContent = (value !== undefined && value !== null) ? value : '未知';
-    
-    item.appendChild(labelSpan);
-    item.appendChild(valueSpan);
-    return item;
-}
-
-/**
- * 显示错误信息
- * @param {HTMLElement} container - 容器元素
- * @param {string} type - 错误类型
- * @param {Error} errorObj - 错误对象
- */
-function showError(container, type, errorObj) {
-    container.innerHTML = '';
-    var errorBox = document.createElement('div');
-    errorBox.className = 'error-box';
-    
-    var title = '❌ 服务暂时不可用';
-    var tip = '建议：稍后重试';
-
-    if (type === 'network') {
-        title = '🚫 网络连接中断';
-        tip = '请检查您的 WiFi/4G/5G 连接，或关闭代理插件。';
-    } else if (type === 'timeout') {
-        title = '⏱️ 网络响应超时';
-        tip = '当前网络拥堵，请切换网络环境后重试。';
-    } else if (type === 'api_error') {
-        title = '⚠️ IP 服务异常';
-        tip = '第三方服务暂时故障，请稍后再试。';
-    }
-
-    errorBox.innerHTML = '<strong>' + title + '</strong><span class="error-tip">' + tip + '</span>';
-    container.appendChild(errorBox);
-
-    var refreshBtn = document.createElement('button');
-    refreshBtn.className = 'refresh-btn';
-    refreshBtn.textContent = '🔄 重新查询';
-    refreshBtn.onclick = function() {
-        cachedData = null;
-        fetchIPData();
-    };
-    container.appendChild(refreshBtn);
-}
-
-/**
- * 复制到剪贴板
- * @param {string} text - 要复制的文本
- */
-function copyToClipboard(text) {
-    if (!text) return;
-    
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(function() {
-            showCopyHint();
-        });
+function copyIP(text) {
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(showCopyHint);
     } else {
-        var textArea = document.createElement('textarea');
-        textArea.value = text;
-        textArea.style.position = 'fixed';
-        textArea.style.left = '-9999px';
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        try {
-            document.execCommand('copy');
-            showCopyHint();
-        } catch (err) {}
-        document.body.removeChild(textArea);
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showCopyHint(); } catch(e) {}
+        document.body.removeChild(ta);
     }
 }
 
-/**
- * 显示复制成功提示
- */
 function showCopyHint() {
-    var hint = document.querySelector('.copy-hint');
+    var hint = document.getElementById('copy-hint');
     if (hint) {
         hint.classList.add('visible');
-        setTimeout(function() { 
-            hint.classList.remove('visible'); 
-        }, 2000);
+        setTimeout(function() { hint.classList.remove('visible'); }, 2000);
     }
 }
 
-// 启动应用
-init();
+// ==================== 初始化 ====================
+
+document.addEventListener('DOMContentLoaded', function() {
+    initNavigation();
+    initTheme();
+    renderToolsCategory();
+    renderTools(DATA.tools);
+    initToolSearch();
+    renderApps();
+    renderNews();
+    renderProjects();
+    initIPQuery();
+});
 </script>
 </body>
 </html>
