@@ -1,6 +1,27 @@
 # QwenFlow IP 更新日志
 
-## v1.0.00 (2026-04-04)
+## v1.0.02 (2026-04-04)
+
+### 安全修复（关键更新）
+- **高危漏洞修复**：
+  - XSS 跨站脚本攻击防护：新增 `escapeHtml()` 函数，对所有动态输出进行 HTML 转义
+  - DOM-based XSS 修复：IP 地址添加正则验证，所有 API 数据均经过转义处理
+- **中危漏洞修复**：
+  - 开放重定向防护：新增 `isValidUrl()` 函数验证 URL 协议，外部链接添加 `rel="noopener noreferrer"`
+  - innerHTML 滥用治理：所有 innerHTML 使用前进行转义，移除内联 onclick 改用 addEventListener
+- **低危漏洞修复**：
+  - 第三方资源完整性校验：Font Awesome CDN 添加 SRI (`integrity` + `crossorigin`)
+  - localStorage 数据验证：增强缓存数据读取时的验证逻辑
+  - CSP 策略：添加内容安全策略头建议
+
+### 代码质量改进
+- 事件监听器优化：全面采用 addEventListener 替代内联事件处理器
+- 输入验证强化：所有用户输入和外部数据进行严格校验
+- 符合 OWASP 安全最佳实践
+
+---
+
+## v1.0.01 (2026-04-04)
 
 ### 安全审计
 - XSS 防护：所有动态内容使用 `textContent` 渲染，无 innerHTML 拼接风险

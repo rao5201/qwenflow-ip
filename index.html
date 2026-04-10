@@ -10,7 +10,9 @@
     <meta name="description" content="QwenFlow 提供的免费、安全、无广告 IP 地址查询服务 + 1000+ AI工具集合导航大全，专为中国网民优化。">
     <meta name="keywords" content="AI工具集,AI工具导航,AI工具大全,IP查询,QwenFlow,AI写作,AI图像,AI视频,AI编程,AI应用,AI资讯" />
     <link rel="shortcut icon" href="https://ai-bot.cn/wp-content/uploads/2023/03/ai-bot-square-logo.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://ipapi.co https://ipwho.is https://pro.ip-api.com https://ipapi.com;">
     
     <style>
         /* ========== 全局变量 ========== */
@@ -1074,7 +1076,7 @@
 <!-- 导航栏 -->
 <nav class="navbar">
     <div class="navbar-inner">
-        <div class="logo" onclick="switchTab('ip')">
+        <div class="logo" id="logo-btn">
             <img src="https://ai-bot.cn/wp-content/uploads/2023/03/ai-bot-square-logo.png" alt="Logo">
             <span>QwenFlow & AI工具集</span>
         </div>
@@ -1561,8 +1563,8 @@ function renderToolsCategory() {
     var sidebar = document.getElementById('category-sidebar');
     var html = '';
     DATA.categories.forEach(function(cat, index) {
-        html += '<div class="category-item' + (index === 0 ? ' active' : '') + '" data-category="' + cat.id + '">';
-        html += '<i class="' + cat.icon + '"></i><span>' + cat.name + '</span></div>';
+        html += '<div class="category-item' + (index === 0 ? ' active' : '') + '" data-category="' + escapeHtml(cat.id) + '">';
+        html += '<i class="' + escapeHtml(cat.icon) + '"></i><span>' + escapeHtml(cat.name) + '</span></div>';
     });
     sidebar.innerHTML = html;
 
@@ -1574,6 +1576,21 @@ function renderToolsCategory() {
             filterTools(this.getAttribute('data-category'));
         });
     });
+}
+
+// HTML 转义函数，防止 XSS 攻击
+function escapeHtml(text) {
+    if (text === null || text === undefined) return '';
+    var div = document.createElement('div');
+    div.textContent = String(text);
+    return div.innerHTML;
+}
+
+// URL 验证函数，防止开放重定向
+function isValidUrl(url) {
+    if (!url || typeof url !== 'string') return false;
+    var pattern = /^https?:\/\/[^\s"'>]+$/i;
+    return pattern.test(url);
 }
 
 function renderTools(tools) {
@@ -1591,17 +1608,17 @@ function renderTools(tools) {
         var catTools = grouped[cat.id];
         if (!catTools || catTools.length === 0) return;
 
-        html += '<div class="category-section" data-section="' + cat.id + '">';
-        html += '<h3 class="category-title"><i class="' + cat.icon + '"></i> ' + cat.name + '</h3>';
+        html += '<div class="category-section" data-section="' + escapeHtml(cat.id) + '">';
+        html += '<h3 class="category-title"><i class="' + escapeHtml(cat.icon) + '"></i> ' + escapeHtml(cat.name) + '</h3>';
         html += '<div class="tools-grid">';
         
         catTools.forEach(function(tool) {
-            html += '<div class="tool-card" onclick="showToolDetail(' + tool.id + ')">';
+            html += '<div class="tool-card" data-tool-id="' + tool.id + '">';
             html += '<div class="tool-card-header">';
-            html += '<div class="tool-icon" style="background:' + tool.color + '"><i class="' + tool.icon + '"></i></div>';
-            html += '<div class="tool-info"><h3>' + tool.name + '</h3><span class="tool-tag">' + tool.tag + '</span></div>';
+            html += '<div class="tool-icon" style="background:' + escapeHtml(tool.color) + '"><i class="' + escapeHtml(tool.icon) + '"></i></div>';
+            html += '<div class="tool-info"><h3>' + escapeHtml(tool.name) + '</h3><span class="tool-tag">' + escapeHtml(tool.tag) + '</span></div>';
             html += '</div>';
-            html += '<p class="tool-desc">' + tool.desc + '</p>';
+            html += '<p class="tool-desc">' + escapeHtml(tool.desc) + '</p>';
             html += '<div class="tool-card-footer"><span class="tool-link">查看详情 <i class="fas fa-arrow-right"></i></span></div>';
             html += '</div>';
         });
@@ -1610,6 +1627,16 @@ function renderTools(tools) {
     });
 
     container.innerHTML = html;
+    
+    // 为工具卡片添加事件监听器（替代内联 onclick）
+    container.querySelectorAll('.tool-card').forEach(function(card) {
+        card.addEventListener('click', function() {
+            var toolId = parseInt(this.getAttribute('data-tool-id'), 10);
+            if (!isNaN(toolId)) {
+                showToolDetail(toolId);
+            }
+        });
+    });
 }
 
 function filterTools(category) {
@@ -1645,27 +1672,36 @@ function showToolDetail(id) {
     var featuresHtml = '';
     if (tool.features) {
         tool.features.forEach(function(f) {
-            featuresHtml += '<div class="modal-feature"><i class="fas fa-check-circle"></i>' + f + '</div>';
+            featuresHtml += '<div class="modal-feature"><i class="fas fa-check-circle"></i>' + escapeHtml(f) + '</div>';
         });
     }
 
-    var html = '<button class="modal-close" onclick="closeModal()">&times;</button>';
+    var html = '<button class="modal-close" id="modal-close-btn">&times;</button>';
     html += '<div class="modal-header">';
-    html += '<div class="modal-icon" style="background:' + tool.color + '"><i class="' + tool.icon + '"></i></div>';
-    html += '<div class="modal-title"><h3>' + tool.name + '</h3><p>' + tool.tag + '</p></div>';
+    html += '<div class="modal-icon" style="background:' + escapeHtml(tool.color) + '"><i class="' + escapeHtml(tool.icon) + '"></i></div>';
+    html += '<div class="modal-title"><h3>' + escapeHtml(tool.name) + '</h3><p>' + escapeHtml(tool.tag) + '</p></div>';
     html += '</div>';
     html += '<div class="modal-body">';
-    html += '<h4>工具介绍</h4><p>' + tool.desc + '</p>';
+    html += '<h4>工具介绍</h4><p>' + escapeHtml(tool.desc) + '</p>';
     if (featuresHtml) {
         html += '<h4>核心功能</h4><div class="modal-features">' + featuresHtml + '</div>';
     }
     html += '<div class="modal-actions">';
-    html += '<a href="' + tool.url + '" target="_blank" class="modal-btn modal-btn-primary">访问官网 <i class="fas fa-external-link-alt"></i></a>';
-    html += '<button class="modal-btn modal-btn-secondary" onclick="closeModal()">关闭</button>';
+    // URL 验证，防止开放重定向
+    if (isValidUrl(tool.url)) {
+        html += '<a href="' + escapeHtml(tool.url) + '" target="_blank" rel="noopener noreferrer" class="modal-btn modal-btn-primary">访问官网 <i class="fas fa-external-link-alt"></i></a>';
+    } else {
+        html += '<span class="modal-btn modal-btn-disabled" title="无效 URL">链接不可用</span>';
+    }
+    html += '<button class="modal-btn modal-btn-secondary" id="modal-close-btn2">关闭</button>';
     html += '</div></div>';
 
     document.getElementById('modal-content').innerHTML = html;
     document.getElementById('modal-overlay').classList.add('show');
+    
+    // 为关闭按钮添加事件监听器（替代内联 onclick）
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    document.getElementById('modal-close-btn2').addEventListener('click', closeModal);
 }
 
 function closeModal() {
@@ -1683,14 +1719,22 @@ function renderApps() {
     var container = document.getElementById('apps-container');
     var html = '';
     DATA.apps.forEach(function(app) {
-        html += '<div class="app-card" onclick="alert(\'即将跳转到 ' + app.name + '\')">';
-        html += '<div class="app-icon" style="background:' + app.color + '">' + app.icon + '</div>';
-        html += '<h4>' + app.name + '</h4>';
-        html += '<p>' + app.desc + '</p>';
-        html += '<span class="app-category-badge">' + app.category + '</span>';
+        html += '<div class="app-card" data-app-name="' + escapeHtml(app.name) + '">';
+        html += '<div class="app-icon" style="background:' + escapeHtml(app.color) + '">' + escapeHtml(app.icon) + '</div>';
+        html += '<h4>' + escapeHtml(app.name) + '</h4>';
+        html += '<p>' + escapeHtml(app.desc) + '</p>';
+        html += '<span class="app-category-badge">' + escapeHtml(app.category) + '</span>';
         html += '</div>';
     });
     container.innerHTML = html;
+
+    // 为应用卡片添加事件监听器（替代内联 onclick）
+    container.querySelectorAll('.app-card').forEach(function(card) {
+        card.addEventListener('click', function() {
+            var appName = this.getAttribute('data-app-name');
+            alert('即将跳转到 ' + appName);
+        });
+    });
 
     // 搜索
     document.getElementById('app-search').addEventListener('input', function() {
@@ -1710,14 +1754,14 @@ function renderNews() {
     DATA.news.forEach(function(item) {
         var parts = item.date.split('-');
         html += '<div class="news-card">';
-        html += '<div class="news-date"><div class="day">' + parts[1] + '</div><div class="month">' + parts[0] + '月</div></div>';
+        html += '<div class="news-date"><div class="day">' + escapeHtml(parts[1]) + '</div><div class="month">' + escapeHtml(parts[0]) + '月</div></div>';
         html += '<div class="news-content">';
-        html += '<div><span class="news-tag">' + item.category + '</span>';
-        item.tags.forEach(function(tag) { html += '<span class="news-tag">' + tag + '</span>'; });
+        html += '<div><span class="news-tag">' + escapeHtml(item.category) + '</span>';
+        item.tags.forEach(function(tag) { html += '<span class="news-tag">' + escapeHtml(tag) + '</span>'; });
         html += '</div>';
-        html += '<h3>' + item.title + '</h3>';
-        html += '<p>' + item.content + '</p>';
-        html += '<div class="news-meta"><span><i class="fas fa-eye"></i> ' + item.views + '</span></div>';
+        html += '<h3>' + escapeHtml(item.title) + '</h3>';
+        html += '<p>' + escapeHtml(item.content) + '</p>';
+        html += '<div class="news-meta"><span><i class="fas fa-eye"></i> ' + escapeHtml(String(item.views)) + '</span></div>';
         html += '</div></div>';
     });
     container.innerHTML = html;
@@ -1730,16 +1774,16 @@ function renderProjects() {
     var html = '';
     DATA.projects.forEach(function(project) {
         html += '<div class="project-card">';
-        html += '<div class="project-banner" style="background:linear-gradient(135deg,' + project.banner + ',#764ba2)">' + project.icon + '</div>';
+        html += '<div class="project-banner" style="background:linear-gradient(135deg,' + escapeHtml(project.banner) + ',#764ba2)">' + escapeHtml(project.icon) + '</div>';
         html += '<div class="project-body">';
-        html += '<h3>' + project.name + '</h3>';
+        html += '<h3>' + escapeHtml(project.name) + '</h3>';
         html += '<div class="project-tags">';
-        project.tags.forEach(function(tag) { html += '<span class="project-tag">' + tag + '</span>'; });
+        project.tags.forEach(function(tag) { html += '<span class="project-tag">' + escapeHtml(tag) + '</span>'; });
         html += '</div>';
-        html += '<p>' + project.desc + '</p>';
+        html += '<p>' + escapeHtml(project.desc) + '</p>';
         html += '<div class="project-stats">';
-        html += '<span class="project-stat"><i class="fas fa-star"></i> ' + project.stars + '</span>';
-        html += '<span class="project-stat"><i class="fas fa-code-branch"></i> ' + project.forks + '</span>';
+        html += '<span class="project-stat"><i class="fas fa-star"></i> ' + escapeHtml(String(project.stars)) + '</span>';
+        html += '<span class="project-stat"><i class="fas fa-code-branch"></i> ' + escapeHtml(String(project.forks)) + '</span>';
         html += '</div></div></div>';
     });
     container.innerHTML = html;
@@ -1839,7 +1883,17 @@ function queryIP() {
     function tryNext() {
         if (apiIndex >= IP_CONFIG.APIS.length) {
             resultDiv.innerHTML = '<div class="error-box"><strong>❌ 服务暂时不可用</strong><p>请稍后重试</p></div>' +
-                '<button class="refresh-btn" onclick="ipCache=null;queryIP()">🔄 重新查询</button>';
+                '<button class="refresh-btn" id="error-refresh-btn">🔄 重新查询</button>';
+            // 为错误状态的刷新按钮添加事件监听器
+            setTimeout(function() {
+                var btn = document.getElementById('error-refresh-btn');
+                if (btn) {
+                    btn.addEventListener('click', function() {
+                        ipCache = null;
+                        queryIP();
+                    });
+                }
+            }, 0);
             return;
         }
         fetchIP(IP_CONFIG.APIS[apiIndex], IP_CONFIG.TIMEOUT_MS)
@@ -1873,23 +1927,37 @@ function renderIPResult(data, fromCache) {
     var resultDiv = document.getElementById('ip-result');
     var showCoords = document.getElementById('show-coords').checked;
     var location = [data.country, data.region, data.city].filter(Boolean).join(' ') || '未知';
+    
+    // IP 地址验证，防止 XSS
+    var safeIp = (data.ip && typeof data.ip === 'string' && /^[0-9.\s]+$/.test(data.ip)) ? data.ip : '无效 IP';
 
-    var html = '<div class="ip-wrapper" onclick="copyIP(\'' + data.ip + '\')" title="点击复制">';
+    var html = '<div class="ip-wrapper" id="ip-copy-wrapper" title="点击复制">';
     html += '<span class="copy-hint" id="copy-hint">已复制!</span>';
-    html += '<div class="ip-display">' + (data.ip || '未知');
+    html += '<div class="ip-display">' + escapeHtml(safeIp);
     if (fromCache) html += '<span class="cache-badge">(缓存)</span>';
     html += '</div></div>';
     html += '<div class="info-grid">';
-    html += '<div class="info-item"><div class="info-label">🌍 归属地</div><div class="info-value">' + location + '</div></div>';
-    html += '<div class="info-item"><div class="info-label">📡 运营商</div><div class="info-value">' + (data.isp || '未知') + '</div></div>';
+    html += '<div class="info-item"><div class="info-label">🌍 归属地</div><div class="info-value">' + escapeHtml(location) + '</div></div>';
+    html += '<div class="info-item"><div class="info-label">📡 运营商</div><div class="info-value">' + escapeHtml(data.isp || '未知') + '</div></div>';
     html += '<div class="info-item full-width"><div class="info-label">🛡️ 安全状态</div><div class="info-value status-safe">✅ 数据已脱敏</div></div>';
     if (data.lat && data.lon) {
         html += '<div class="info-item full-width" id="coord-item" style="display:' + (showCoords ? 'block' : 'none') + '">';
-        html += '<div class="info-label">📍 经纬度</div><div class="info-value">' + data.lat + ', ' + data.lon + '</div></div>';
+        html += '<div class="info-label">📍 经纬度</div><div class="info-value">' + escapeHtml(data.lat) + ', ' + escapeHtml(data.lon) + '</div></div>';
     }
     html += '</div>';
-    html += '<button class="refresh-btn" onclick="ipCache=null;queryIP()">🔄 重新查询</button>';
+    html += '<button class="refresh-btn" id="refresh-ip-btn">🔄 重新查询</button>';
     resultDiv.innerHTML = html;
+    
+    // 为 IP 复制添加事件监听器（替代内联 onclick）
+    document.getElementById('ip-copy-wrapper').addEventListener('click', function() {
+        copyIP(safeIp);
+    });
+    
+    // 为刷新按钮添加事件监听器（替代内联 onclick）
+    document.getElementById('refresh-ip-btn').addEventListener('click', function() {
+        ipCache = null;
+        queryIP();
+    });
 }
 
 function copyIP(text) {
@@ -1928,6 +1996,14 @@ document.addEventListener('DOMContentLoaded', function() {
     renderProjects();
     renderChangelog();
     initIPQuery();
+    
+    // 为 Logo 添加事件监听器（替代内联 onclick）
+    var logoBtn = document.getElementById('logo-btn');
+    if (logoBtn) {
+        logoBtn.addEventListener('click', function() {
+            switchTab('ip');
+        });
+    }
 });
 
 // ==================== 更新日志渲染 ====================
@@ -1937,16 +2013,16 @@ function renderChangelog() {
     var html = '';
     DATA.changelog.forEach(function(log) {
         var typeLabel = log.type === 'major' ? '重大更新' : (log.type === 'initial' ? '初始版本' : '常规更新');
-        html += '<div class="changelog-item ' + log.type + '">';
+        html += '<div class="changelog-item ' + escapeHtml(log.type) + '">';
         html += '<div class="changelog-header">';
-        html += '<span class="changelog-version">' + log.version + '</span>';
-        html += '<span class="changelog-date">📅 ' + log.date + '</span>';
-        html += '<span class="changelog-type ' + log.type + '">' + typeLabel + '</span>';
+        html += '<span class="changelog-version">' + escapeHtml(log.version) + '</span>';
+        html += '<span class="changelog-date">📅 ' + escapeHtml(log.date) + '</span>';
+        html += '<span class="changelog-type ' + escapeHtml(log.type) + '">' + escapeHtml(typeLabel) + '</span>';
         html += '</div>';
-        html += '<div class="changelog-title">' + log.title + '</div>';
+        html += '<div class="changelog-title">' + escapeHtml(log.title) + '</div>';
         html += '<ul class="changelog-changes">';
         log.changes.forEach(function(change) {
-            html += '<li>' + change + '</li>';
+            html += '<li>' + escapeHtml(change) + '</li>';
         });
         html += '</ul></div>';
     });
